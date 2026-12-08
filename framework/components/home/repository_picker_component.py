@@ -1,4 +1,5 @@
 from playwright.sync_api import Locator, expect
+
 """This component can eventually accommodate more repository-picker functionality:
 - Selecting and deselecting repositories.
 - Checking selected repository state.

@@ -14,6 +14,7 @@ from framework.pages.base_page import BasePage
 
 class AuthenticatedMainPage(BasePage):
     PAGE_PATH: str = "/"
+
     def __init__(self, page: Page) -> None:
         super().__init__(page)
 
@@ -22,5 +23,10 @@ class AuthenticatedMainPage(BasePage):
         self.user_menu: UserMenuComponent = UserMenuComponent(page)
         self.feed: FeedItemComponent = FeedItemComponent(page)
         self.changelog: ChangelogComponent = ChangelogComponent(page)
-        self.repository_sidebar: RepositorySidebarComponent = RepositorySidebarComponent(page)
+        self.repository_sidebar: RepositorySidebarComponent = (
+            RepositorySidebarComponent(page)
+        )
         self.dashboard: DashboardComponent = DashboardComponent(page)
+
+    def assert_loaded(self) -> None:
+        pass
