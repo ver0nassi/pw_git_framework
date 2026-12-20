@@ -1,3 +1,5 @@
+import re
+
 from playwright.sync_api import Locator, Page, expect
 
 from framework.components.common.action_menu_component import (
@@ -16,37 +18,40 @@ class CopilotChatComponent(BaseComponent):
         self._container = container
 
         self.textbox = self._container.get_by_role(
-            "textbox", name="Ask anything or type @ to add context with Copilot"
+            "textbox", name="Send a message"
         )
-        self.ask_button = self._container.get_by_role("button", name="Ask")
-        self.select_repository_button = self._container.get_by_role(
-            "button", name="Select repositories to attach to conversation"
+        self.attach_button = self._container.get_by_role(
+            "button", name="Attach"
         )
-        self.select_repository_dialog = self.page.get_by_role(
-            "dialog", name="Select a repository", exact=True
-        )
-        self.add_files_and_spaces_button = self._container.get_by_role(
-            "button", name="Add files, and spaces"
+        self.mode_button = self._container.get_by_role(
+            "button", name="Select CLI agent mode", exact=False
         )
         self.model_button = self._container.get_by_role(
             "button", name="Model:", exact=False
         )
-        self.optimized_for_button = self._container.get_by_role(
-            "button", name="Optimized for:", exact=False
+        self.chat_locator = self._container.get_by_role(
+            "button", name="Chat (Personal)"
+        )
+        self.repo_locator = self._container.get_by_role(
+            "button", name=re.compile(r"Repository: .*")
+        )
+        self.select_chat_or_repository_button = self.chat_locator.or_(self.repo_locator)
+        self.select_environment_button = self._container.get_by_role(
+            "button", name="Environment: Cloud"
         )
         self.view_token_usage_button = self._container.get_by_role(
             "button", name="View token usage"
         )
-        self.send_now_button = self._container.get_by_role(
-            "button", name="Send now", exact=False
+        self.send_message_button = self._container.get_by_role(
+            "button", name="Send message", exact=True
         )
 
     def assert_loaded(self) -> None:
         expect(self.textbox).to_be_visible()
-        expect(self.ask_button).to_be_visible()
-        expect(self.send_now_button).to_be_visible()
+        expect(self.select_chat_or_repository_button).to_be_visible()
+        expect(self.send_message_button).to_be_visible()
 
-    def open_ask_menu(self) -> ActionMenuComponent:
+    def open_chat_or_repository_dialog(self) -> ActionMenuComponent:
         return self.open_menu(self.ask_button, MenuItemRole.RADIO)
 
     def open_all_repositories_dialog(self) -> RepositoryPickerComponent:
@@ -57,4 +62,4 @@ class CopilotChatComponent(BaseComponent):
         return picker
 
     def open_add_files_and_spaces_dialog(self) -> ActionMenuComponent:
-        return self.open_menu(self.add_files_and_spaces_button)
+        return self.open_menu(self.attach_button)

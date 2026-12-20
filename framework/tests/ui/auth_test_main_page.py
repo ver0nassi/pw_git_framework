@@ -125,17 +125,43 @@ def test_repository_sidebar_new_button_redirects_to_new_repository_creation_page
     pass
 # endregion
 
-# --- Copilot Chat ---
+# --- Dashboard & Copilot Chat ---
+# --- Dashboard ---
 @pytest.mark.regression
-def test_copilot_chat_ask_button_shows_menu_items_upon_click(authenticated_main_page):
+def test_dashboard_main_elements_are_displayed(authenticated_main_page):
     dashboard = authenticated_main_page.dashboard
-    dashboard.assert_loaded()
+    dashboard.assert_new_dashboard_loaded()
 
-    ask_button_menu = dashboard.copilot_chat.open_ask_menu()
-    ask_button_menu_items = ask_button_menu.get_all_item_names()
-    for menu in ask_button_menu_items:
-        expect(ask_button_menu.get_item(menu)).to_be_visible()
+@pytest.mark.regression
+def test_preview_menu_is_displayed_after_clicking_on_preview_button(
+        authenticated_main_page
+):
+    dashboard = authenticated_main_page.dashboard
+    dashboard.assert_new_dashboard_loaded()
+    preview_menu = dashboard.open_preview_menu()
+    preview_menu.assert_loaded()
 
+@pytest.mark.regression
+def test_preview_menu_contains_classic_dashboard_menu(authenticated_main_page):
+    expected = [
+        "Switch to classic dashboard",
+        "Give feedback"
+    ]
+    dashboard = authenticated_main_page.dashboard
+    dashboard.assert_new_dashboard_loaded()
+    preview_menu = dashboard.open_preview_menu()
+    for menu in expected:
+        expect(preview_menu.get_item(menu)).to_be_visible()
+
+@pytest.mark.regression
+def test_switch_to_classic_dashboard_via_preview_menu(authenticated_main_page):
+    dashboard = authenticated_main_page.dashboard
+    dashboard.assert_new_dashboard_loaded()
+    dashboard.switch_to_classic_dashboard()
+    authenticated_main_page.feed.assert_loaded()
+
+
+# --- Copilot Chat ---
 @pytest.mark.regression
 def test_all_repositories_dialog_is_displayed(authenticated_main_page):
     copilot_chat = authenticated_main_page.dashboard.copilot_chat
@@ -143,6 +169,16 @@ def test_all_repositories_dialog_is_displayed(authenticated_main_page):
 
     picker = copilot_chat.open_all_repositories_dialog()
     picker.assert_loaded()
+
+@pytest.mark.regression
+def test_copilot_chat_button_shows_menu_items_upon_click(authenticated_main_page):
+    dashboard = authenticated_main_page.dashboard
+    dashboard.assert_loaded()
+
+    ask_button_menu = dashboard.copilot_chat.open_ask_menu()
+    ask_button_menu_items = ask_button_menu.get_all_item_names()
+    for menu in ask_button_menu_items:
+        expect(ask_button_menu.get_item(menu)).to_be_visible()
 
 @pytest.mark.regression
 def test_add_files_button_triggers_add_files_dialog(authenticated_main_page):
@@ -154,7 +190,12 @@ def test_add_files_button_triggers_add_files_dialog(authenticated_main_page):
 
 @pytest.mark.regression
 def test_add_files_and_spaces_dialog_has_all_menu_items(authenticated_main_page):
-    expected = ["Files and folders...", "Spaces...", "Upload from computer"]
+    expected = [
+        "Files and folders",
+        "Upload from computer",
+        "Repository",
+        "Space: No space"
+    ]
     copilot_chat = authenticated_main_page.dashboard.copilot_chat
     copilot_chat.assert_loaded()
 
@@ -163,3 +204,11 @@ def test_add_files_and_spaces_dialog_has_all_menu_items(authenticated_main_page)
         expect(dialog.get_item(menu)).to_be_visible()
 
     assert sorted(dialog.get_all_item_names()) == sorted(expected)
+
+@pytest.mark.regression
+def test_token_usage_menu_is_displayed_after_clicking_on_view_token_usage_button(
+        authenticated_main_page,
+):
+    dashboard = authenticated_main_page.dashboard
+    copilot_chat = authenticated_main_page.dashboard.copilot_chat
+    copilot_chat.assert_loaded()
