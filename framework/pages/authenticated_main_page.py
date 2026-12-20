@@ -5,7 +5,7 @@ from framework.components.header.main_menu_component import MainMenuComponent
 from framework.components.header.user_menu_component import UserMenuComponent
 from framework.components.home.changelog_component import ChangelogComponent
 from framework.components.home.dashboard_component import DashboardComponent
-from framework.components.home.feed_component import FeedItemComponent
+from framework.components.home.feed_component import FeedComponent, FeedItemComponent
 from framework.components.home.repository_sidebar_component import (
     RepositorySidebarComponent,
 )
@@ -21,7 +21,7 @@ class AuthenticatedMainPage(BasePage):
         self.header: MainHeaderComponent = MainHeaderComponent(page)
         self.main_menu: MainMenuComponent = MainMenuComponent(page)
         self.user_menu: UserMenuComponent = UserMenuComponent(page)
-        self.feed: FeedItemComponent = FeedItemComponent(page)
+        self.feed: FeedComponent = FeedComponent(page)
         self.changelog: ChangelogComponent = ChangelogComponent(page)
         self.repository_sidebar: RepositorySidebarComponent = (
             RepositorySidebarComponent(page)
