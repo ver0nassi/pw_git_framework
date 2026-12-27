@@ -30,3 +30,32 @@ class AuthenticatedMainPage(BasePage):
 
     def assert_loaded(self) -> None:
         pass
+
+    def _wait_for_dashboard(self) -> None:
+        expect(
+            self.dashboard.pull_requests_heading.or_(self.feed.heading)
+            ).to_be_visible()
+
+    def ensure_new_dashboard(self) -> None:
+        self._wait_for_dashboard()
+        if self.dashboard.is_new_dashboard():
+            return
+
+        if not self.feed.is_classic_dashboard():
+            raise AssertionError("Unknown dashboard state")
+
+        self.dashboard.switch_to_new_dashboard()
+        self.dashboard.assert_new_dashboard_loaded()
+
+    def ensure_classic_dashboard(self) -> None:
+        self._wait_for_dashboard()
+        print("Feed visible:", self.feed.is_classic_dashboard())
+        print("New dashboard visible:", self.dashboard.is_new_dashboard())
+        if self.feed.is_classic_dashboard():
+            return
+
+        if not self.dashboard.is_new_dashboard():
+            raise AssertionError("Unknown dashboard state")
+
+        self.dashboard.switch_to_classic_dashboard()
+        self.feed.assert_loaded()

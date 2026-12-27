@@ -58,6 +58,9 @@ class DashboardComponent(BaseComponent):
     def open_preview_menu(self) -> ActionMenuComponent:
         return self.open_menu(self.dashboard_preview_options_button)
 
+    def is_new_dashboard(self) -> bool:
+        return self.pull_requests_heading.is_visible()
+
     def switch_to_new_dashboard(self) -> None:
         preview_menu = self.open_menu(self.dashboard_preview_options_button)
         preview_menu.get_item("Try the new dashboard").click()
