@@ -46,4 +46,5 @@ testpaths = ["framework/tests"]
 markers = [
     "smoke: critical tests for basic application health",
     "regression: broader functional regression coverage",
+    "dashboard: dashboard functionality tests"
 ]

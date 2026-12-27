@@ -11,7 +11,9 @@ class FeedComponent:
             '[data-target="feed-container.content"]'
         )
 
-        self.heading = self._container.get_by_role("heading", name="Feed")
+        self.heading = self._container.get_by_role(
+            "heading", name="Feed", exact=True
+        )
         self.filter_button = self._container.get_by_role("button", name="Filter")
         self.feed_items = self._container.get_by_role(
             "region", name="repository body", exact=False
@@ -33,4 +35,7 @@ class FeedComponent:
     def get_item_by_index(self, index: int) -> FeedItemComponent:
         """Returns the repository feed item at a specific zero-based index."""
         return FeedItemComponent(self.feed_items.nth(index))
+
+    def is_classic_dashboard(self) -> bool:
+        return self.heading.is_visible()
 

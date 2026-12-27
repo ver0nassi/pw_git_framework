@@ -127,11 +127,7 @@ def test_repository_sidebar_new_button_redirects_to_new_repository_creation_page
 
 # --- Dashboard & Copilot Chat ---
 # --- Dashboard ---
-@pytest.mark.regression
-def test_dashboard_main_elements_are_displayed(authenticated_main_page):
-    dashboard = authenticated_main_page.dashboard
-    dashboard.assert_new_dashboard_loaded()
-
+@pytest.mark.dashboard
 @pytest.mark.regression
 def test_preview_menu_is_displayed_after_clicking_on_preview_button(
         authenticated_main_page
@@ -141,6 +137,7 @@ def test_preview_menu_is_displayed_after_clicking_on_preview_button(
     preview_menu = dashboard.open_preview_menu()
     preview_menu.assert_loaded()
 
+@pytest.mark.dashboard
 @pytest.mark.regression
 def test_preview_menu_contains_classic_dashboard_menu(authenticated_main_page):
     expected = [
@@ -153,12 +150,21 @@ def test_preview_menu_contains_classic_dashboard_menu(authenticated_main_page):
     for menu in expected:
         expect(preview_menu.get_item(menu)).to_be_visible()
 
+@pytest.mark.dashboard
 @pytest.mark.regression
 def test_switch_to_classic_dashboard_via_preview_menu(authenticated_main_page):
     dashboard = authenticated_main_page.dashboard
-    dashboard.assert_new_dashboard_loaded()
+    authenticated_main_page.ensure_new_dashboard()
     dashboard.switch_to_classic_dashboard()
     authenticated_main_page.feed.assert_loaded()
+
+@pytest.mark.dashboard
+@pytest.mark.regression
+def test_switch_to_new_dashboard_via_preview_menu(authenticated_main_page):
+    dashboard = authenticated_main_page.dashboard
+    authenticated_main_page.ensure_classic_dashboard()
+    dashboard.switch_to_new_dashboard()
+    dashboard.assert_new_dashboard_loaded()
 
 
 # --- Copilot Chat ---
